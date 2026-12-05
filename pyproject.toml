@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slipsurface-wall"
+version = "2026.0.0"
+description = "SlipSurfaceIQ Wall — Reinforced concrete retaining wall stability, seismic spectrum, rebar design & DXF"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+authors = [{ name = "Hasan Deniz Altuntaş" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "reportlab>=4.0",
+    "PySide6-Essentials>=6.6,<7",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+slipsurface-wall = "wall_app.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wall_app*"]
+
+[tool.setuptools.package-data]
+"wall_app.ui" = ["assets/*.svg"]
+"wall_app.core" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
